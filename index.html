@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123d2b"><title>CropDoctor AI | Voice & Vision Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✦</span><span>CropDoctor <b>AI</b><small>VOICE & VISION AGRICULTURE</small></span></a>
+  <nav><a href="#assistant">AI Assistant</a><a href="#how">How it works</a><a href="#consultation">Expert help</a><select class="language" id="siteLanguage" aria-label="Website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span></span> AI-POWERED FARMING ASSISTANT</div>
+    <h1>Healthy crops.<br><em>Better harvests.</em></h1>
+    <p>Your farming assistant that listens to your concerns and helps you understand crop health using voice and photos.</p>
+    <div class="hero-points"><span>✓ Voice assistance</span><span>✓ Multiple crops</span><span>✓ Farmer-friendly</span></div>
+    <a class="hero-cta" href="#assistant">Try AI assistant <span>→</span></a>
+  </div>
+  <div class="hero-art" aria-label="Illustration of a healthy plant"><div class="sun"></div><div class="plant"><i></i><i></i><i></i><b></b></div><div class="art-card"><span>🌿</span><div><b>Crop care starts here</b><small>Listen · Observe · Guide</small></div></div></div>
+</section>
+
+<section class="workspace" id="assistant">
+  <div class="section-heading"><div><span class="eyebrow">YOUR FARMING ASSISTANT</span><h2>How can we help your crop?</h2><p>Speak your crop problem and upload a photo in the same place. You can use either one or both.</p></div><span class="step-pill">01 / ASSIST</span></div>
+  <div class="scan-grid">
+    <div class="upload-panel">
+      <div class="combined-intro"><span>🌿</span><div><b>One simple way to ask</b><small>Use your voice, add a photo, or do both together.</small></div></div>
+      <div id="voiceMode" class="mode-content combined-section">
+        <label class="field-label" for="languageSelect">Choose your language</label>
+        <select id="languageSelect"><option value="en-IN">English</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="mr-IN">मराठी (Marathi)</option></select>
+        <div class="voice-box">
+          <div class="mic-orbit"><button id="micBtn" class="mic-btn" aria-label="Start voice input">🎙</button></div>
+          <b id="voiceStatus">Tap the microphone to speak</b>
+          <p id="voiceHelp">Describe what you notice in your crop. For example: “My tomato leaves have yellow spots.”</p>
+          <div class="voice-transcript" id="transcript">Your spoken question will appear here.</div>
+          <div class="voice-actions"><button class="secondary-btn" id="clearVoice">Clear</button><button class="primary-btn compact" id="voiceSubmit" disabled>Get guidance →</button></div>
+          <small class="browser-note">Voice input uses your browser's speech recognition when supported. Microphone permission is required.</small>
+        </div>
+      </div>
+      <div id="photoMode" class="mode-content combined-section">
+        <label class="field-label" for="cropSelect">Select crop</label>
+        <select id="cropSelect"><option value="Tomato">🍅 Tomato</option><option value="Potato">🥔 Potato</option><option value="Grape">🍇 Grape</option><option value="Cotton">🌱 Cotton</option><option value="Rice">🌾 Rice</option><option value="Maize">🌽 Maize</option><option value="Chilli">🌶️ Chilli</option><option value="Pomegranate">🍎 Pomegranate</option><option value="Onion">🧅 Onion</option><option value="Other">Other / Not sure</option></select>
+        <label class="field-label">Upload leaf photo</label>
+        <label class="dropzone" id="dropzone" for="imageInput"><input id="imageInput" type="file" accept="image/*" hidden><div id="uploadPrompt"><div class="upload-icon">↑</div><b>Drop your leaf photo here</b><span>or <u>browse files</u></span><small>JPG, PNG or WEBP · Clear close-up image</small></div><img id="preview" alt="Selected crop leaf preview" hidden><button type="button" class="remove-image" id="removeImage" hidden>Remove photo</button></label>
+        <div class="photo-tip">ⓘ Photograph one leaf in natural light with the affected area in focus.</div>
+        <p class="demo-note">You can submit a voice question, a photo, or both. Real AI diagnosis will be connected after the backend and trained vision model are ready.</p>
+      </div>
+      <button class="primary-btn combined-submit" id="combinedSubmit">Get crop guidance <span>→</span></button>
+      <p class="combined-footnote">You do not need to fill in both sections.</p>
+    </div>
+    <aside class="side-panel">
+      <div class="side-title"><span>✧</span> Your assistant can help you</div>
+      <div class="tip-row"><b>01</b><div><strong>Describe a crop problem</strong><p>Speak naturally in English, Hindi or Marathi.</p></div></div>
+      <div class="tip-row"><b>02</b><div><strong>Share a leaf photo</strong><p>Upload a clear image for a future vision-AI analysis.</p></div></div>
+      <div class="tip-row"><b>03</b><div><strong>Understand next steps</strong><p>Get simple guidance and know when to ask an expert.</p></div></div>
+      <div class="help-card"><span>🌱</span><div><b>Built for real farm conversations</b><p>Voice-first support can make digital crop guidance easier to access.</p></div></div>
+      <div class="privacy-note">🔒 Your voice is transcribed in the browser where supported. This prototype does not upload audio to a server.</div>
+    </aside>
+  </div>
+</section>
+
+<section class="result-section" id="resultSection" hidden>
+  <div class="section-heading"><div><span class="eyebrow">ASSISTANT RESPONSE</span><h2>Guidance for your question</h2><p>Review these general suggestions and verify locally.</p></div><span class="step-pill">02 / GUIDANCE</span></div>
+  <div class="result-card"><div class="result-main"><div class="result-icon">✧</div><div><span class="status-label">PROTOTYPE GUIDANCE · NOT A DIAGNOSIS</span><h3 id="resultTitle">Let's understand the crop symptoms</h3><p id="resultSummary"></p></div></div>
+    <div class="guidance-grid"><div><h4>What to observe</h4><ul id="checkList"></ul></div><div><h4>Safe next steps</h4><ul id="actionList"></ul></div></div>
+    <div class="warning"><b>Important:</b> This prototype does not provide a medical-grade or agronomic diagnosis. Do not apply pesticides or treatments based only on this guidance. Confirm the cause with a qualified local agricultural expert.</div>
+    <button class="secondary-btn" id="askAgain">Ask another question</button>
+  </div>
+</section>
+
+<section class="consult-section" id="consultation">
+  <div class="consult-wrap">
+    <div class="consult-intro">
+      <span class="eyebrow">HUMAN EXPERT SUPPORT</span>
+      <h2>Need an expert opinion?</h2>
+      <p>When a crop issue needs closer attention, request a consultation with an agricultural expert. Consultant profiles and contact details can be added here later.</p>
+      <div class="consult-points"><span>✓ Human support when needed</span><span>✓ Crop problem discussion</span><span>✓ Expert details coming soon</span></div>
+    </div>
+    <div class="consult-card">
+      <div class="consult-card-head"><span class="consult-icon">👨‍🌾</span><div><b>Agricultural Consultant</b><small>Expert network · Profiles coming soon</small></div><span class="coming-soon">COMING SOON</span></div>
+      <label class="field-label" for="consultName">Your name</label>
+      <input id="consultName" class="consult-input" type="text" placeholder="Enter your name">
+      <label class="field-label" for="consultPhone">Phone number</label>
+      <input id="consultPhone" class="consult-input" type="tel" inputmode="tel" placeholder="Enter your phone number">
+      <label class="field-label" for="consultCrop">Crop</label>
+      <select id="consultCrop" class="consult-input"><option>Tomato</option><option>Potato</option><option>Grape</option><option>Cotton</option><option>Rice</option><option>Maize</option><option>Chilli</option><option>Pomegranate</option><option>Onion</option><option>Other</option></select>
+      <label class="field-label" for="consultProblem">Briefly describe your problem</label>
+      <textarea id="consultProblem" class="consult-input" rows="3" placeholder="Describe the crop symptoms or question"></textarea>
+      <button type="button" class="primary-btn" id="consultRequest">Prepare consultation request →</button>
+      <p class="consult-note">This is a frontend placeholder. No request is sent and no consultant is assigned yet. Your details will not be submitted anywhere.</p>
+      <div id="consultPreview" class="consult-preview" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="how-section" id="how"><span class="eyebrow">SIMPLE BY DESIGN</span><h2>One assistant. Two ways to ask.</h2><div class="how-grid"><article><span>01</span><h3>Speak</h3><p>Ask your crop question in a supported language using your microphone.</p></article><article><span>02</span><h3>Show</h3><p>Upload a crop or leaf image to prepare for vision-based analysis.</p></article><article><span>03</span><h3>Understand</h3><p>Review clear next steps and connect with an expert when needed.</p></article></div></section>
+</main>
+<footer><div class="brand"><span class="brand-mark">✦</span><span>CropDoctor <b>AI</b><small>VOICE & VISION AGRICULTURE</small></span></div><p>Prototype concept · Built to support smarter crop care.</p><small>AI suggestions must be verified by an agricultural expert.</small></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
